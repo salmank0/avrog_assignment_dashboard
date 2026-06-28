@@ -1,59 +1,76 @@
-# AvrogDashboard
+# Arvog Product Management Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.17.
+A premium, glassmorphic admin dashboard built with **Angular** and **Tailwind CSS**. It provides administrative control for CRUD operations, bulk file uploads, search/sorting filters, and reporting.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Auth Portal**: Fully secure login screen mapping user credentials and caching admin session statuses.
+- **Glassmorphism Design**: Rich, modern visual styling using dark modes, customized tailwind color palettes, transitions, and hover-triggered micro-animations.
+- **Products Catalog**: Complete CRUD management with server-side page control, sort by price (Ascending/Descending), and search filters.
+- **Category Hierarchy**: Category CRUD listing complete hierarchies and parent relationships.
+- **User Management**: Administrators can register, edit, and delete system users and assign roles.
+- **Interactive File Uploads**: Upload bulk CSV sheets with tracking.
+- **Report Downloader**: Interactive CSV and Excel report exports.
 
+---
+
+## Technical Stack
+
+- **Framework**: Angular (v21)
+- **Styling**: Tailwind CSS (v4)
+- **Change Detection**: Zone.js (activated via `main.ts`)
+- **HTTP Client**: Interceptor-based authentication attaching JWT Bearer tokens to outgoing API requests.
+
+---
+
+## Getting Started
+
+### 1. Prerequisites
+
+Ensure you have the following installed:
+- **Node.js** (v18 or higher)
+- **NPM** (packaged with Node.js)
+- **Angular CLI** (optional, or run scripts via `npx ng`)
+
+### 2. Install Dependencies
+
+Navigate to the `avrog_dashboard` directory and run:
 ```bash
-ng serve
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 3. Connection to Backend
 
-## Code scaffolding
+The dashboard is configured to connect to the backend server running at:
+- **Default Base URL**: `http://localhost:3006/api`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+If your backend is running on a different port or host, update the API base URL properties inside:
+- [auth.service.ts](file:///c:/Users/sk225/OneDrive/Desktop/work/Personal/arvog_assignment/avrog_dashboard/src/app/services/auth.service.ts)
+- [category.service.ts](file:///c:/Users/sk225/OneDrive/Desktop/work/Personal/arvog_assignment/avrog_dashboard/src/app/services/category.service.ts)
+- [product.service.ts](file:///c:/Users/sk225/OneDrive/Desktop/work/Personal/arvog_assignment/avrog_dashboard/src/app/services/product.service.ts)
+- [user.service.ts](file:///c:/Users/sk225/OneDrive/Desktop/work/Personal/arvog_assignment/avrog_dashboard/src/app/services/user.service.ts)
 
+---
+
+## Running the Application
+
+### Development Server
+Run the local dev server:
 ```bash
-ng generate component component-name
+npm run start
 ```
+Once started, open your browser and navigate to:
+- **URL**: `http://localhost:4200`
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+### Build
+To build the project for production:
 ```bash
-ng generate --help
+npm run build
 ```
+The build artifacts will be stored in the `dist/` directory.
 
-## Building
-
-To build the project run:
-
+### Testing
+Run unit and component tests:
 ```bash
-ng build
+npm run test
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
